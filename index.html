@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Hardware | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #a8a8a8;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+      }
+      .chip {
+        width: min(400px, 76vw);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        position: relative;
+        margin: 24px;
+        border: 2px solid #777;
+        border-radius: 22px;
+        background: #000c;
+        perspective: 900px;
+        box-shadow: 0 0 60px #ffffff1c;
+      }
+      .chip i {
+        position: absolute;
+        inset: -25px;
+        pointer-events: none;
+        background:
+          repeating-linear-gradient(90deg, #bbb 0 9px, #0000 9px 30px) top/80%
+            24px,
+          repeating-linear-gradient(90deg, #bbb 0 9px, #0000 9px 30px)
+            bottom/80% 24px,
+          repeating-linear-gradient(#bbb 0 9px, #0000 9px 30px) left/24px 80%,
+          repeating-linear-gradient(#bbb 0 9px, #0000 9px 30px) right/24px 80%;
+        background-repeat: no-repeat;
+      }
+      .chip img {
+        width: 70%;
+        height: 70%;
+        object-fit: contain;
+        filter: drop-shadow(0 0 26px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 6.5vw, 4.4rem);
+        text-shadow: 0 0 28px #fff6;
+        margin: 20px 0 12px;
+      }
+      .btn {
+        font:
+          500 0.85rem Orbitron,
+          sans-serif;
+        color: #f4f4f4;
+        background: #080808;
+        border: 1px solid #888;
+        padding: 12px 20px;
+        cursor: pointer;
+        display: inline-block;
+        transition: 0.25s;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+      }
+      .btn:hover,
+      .btn[aria-pressed="true"] {
+        background: #fff;
+        color: #000;
+      }
+      header .btn {
+        margin-top: 20px;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 22px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+      input {
+        width: 100%;
+        accent-color: #fff;
+      }
+      #scope {
+        display: block;
+        width: 100%;
+        height: 340px;
+        margin-top: 20px;
+        border: 10px solid #222;
+        border-radius: 18px;
+        background: #000;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid #ffffff35;
+        background: #0b0b0bee;
+        padding: 28px;
+        position: relative;
+        transition: 0.3s;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #333;
+        transition: 0.3s;
+      }
+      .card:hover {
+        border-color: #fff;
+        transform: translateY(-6px);
+      }
+      .card:hover::before {
+        background: #fff;
+        box-shadow: 0 0 14px 3px #fff;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+        padding-right: 12px;
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Hardware</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <div class="chip">
+        <i></i><img id="logo" src="logo.png" alt="RGN Hardware emblem" />
+      </div>
+      <h1>RGN Hardware</h1>
+      <p>Electronic systems, computing hardware and embedded technologies.</p>
+      <a class="btn" href="#lab">Open the oscilloscope</a>
+    </header>
+    <section id="lab">
+      <h2>Virtual oscilloscope</h2>
+      <p>
+        A simulated signal generator. Pick a waveform, then change its frequency
+        and amplitude.
+      </p>
+      <div class="tabs"></div>
+      <div class="controls">
+        <label
+          >Frequency: <b></b> Hz<input
+            type="range"
+            id="f"
+            min="1"
+            max="10"
+            value="3" /></label
+        ><label
+          >Amplitude: <b></b> V<input
+            type="range"
+            id="v"
+            min="1"
+            max="5"
+            value="3"
+        /></label>
+      </div>
+      <canvas
+        id="scope"
+        role="img"
+        aria-label="Oscilloscope trace of the selected waveform"
+      ></canvas>
+      <p>Screen width: 1 second. Vertical scale: −5 V to +5 V.</p>
+    </section>
+    <section>
+      <h2>Areas of work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Digital and analog electronics</h3>
+          <p>Logic, amplifiers, filters and the circuits between them.</p>
+        </article>
+        <article class="card">
+          <h3>Embedded systems and microcontrollers</h3>
+          <p>Small computers built into devices to sense and control.</p>
+        </article>
+        <article class="card">
+          <h3>PCB design and prototyping</h3>
+          <p>From schematic to layout to a working board.</p>
+        </article>
+        <article class="card">
+          <h3>Computer architecture and processors</h3>
+          <p>Instruction sets, pipelines and memory hierarchies.</p>
+        </article>
+        <article class="card">
+          <h3>FPGA and hardware description languages</h3>
+          <p>
+            Describing digital hardware in Verilog or VHDL and running it on
+            reconfigurable chips.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Semiconductor technology</h3>
+          <p>The materials and devices behind modern chips.</p>
+        </article>
+        <article class="card">
+          <h3>Sensors and IoT devices</h3>
+          <p>Measuring the physical world and connecting it to networks.</p>
+        </article>
+        <article class="card">
+          <h3>Electronic instrumentation</h3>
+          <p>Accurate measurement, signal conditioning and test equipment.</p>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const sc = $("#scope"),
+        s = sc.getContext("2d"),
+        cv = $("#bg"),
+        c = cv.getContext("2d"),
+        tabs = $(".tabs");
+      const WAVE = {
+        Sine: (p) => Math.sin(p * 2 * Math.PI),
+        Square: (p) => (p % 1 < 0.5 ? 1 : -1),
+        Triangle: (p) => 1 - 4 * Math.abs(((p + 0.25) % 1) - 0.5),
+        Sawtooth: (p) => 2 * ((p + 0.5) % 1) - 1,
+      };
+      let W,
+        H,
+        w,
+        h,
+        kind = "Sine",
+        mx = 0;
+      for (const k in WAVE) {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = k;
+        b.setAttribute("aria-pressed", k === kind);
+        b.onclick = () => {
+          kind = k;
+          [...tabs.children].forEach((x) =>
+            x.setAttribute("aria-pressed", x === b),
+          );
+          if (still) frame(0);
+        };
+        tabs.append(b);
+      }
+      function labels() {
+        for (const i of [$("#f"), $("#v")])
+          i.previousElementSibling.textContent = i.value;
+        if (still && w) frame(0);
+      }
+      $("#f").oninput = $("#v").oninput = labels;
+      labels();
+      const T = Array.from({ length: 34 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.3 + Math.random() * 0.7,
+        a: 60 + Math.random() * 140,
+        d: Math.random() < 0.5 ? -1 : 1,
+      }));
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        w = sc.width = sc.clientWidth;
+        h = sc.height = sc.clientHeight;
+        if (still) frame(0);
+      }
+      function frame(t) {
+        s.clearRect(0, 0, w, h);
+        s.lineWidth = 1;
+        s.strokeStyle = "#ffffff22";
+        s.beginPath();
+        for (let i = 1; i < 10; i++) {
+          s.moveTo((i * w) / 10, 0);
+          s.lineTo((i * w) / 10, h);
+          s.moveTo(0, (i * h) / 10);
+          s.lineTo(w, (i * h) / 10);
+        }
+        s.stroke();
+        const f = +$("#f").value,
+          v = +$("#v").value;
+        s.strokeStyle = "#fff";
+        s.lineWidth = 2.5;
+        s.shadowColor = "#fff";
+        s.shadowBlur = 12;
+        s.beginPath();
+        for (let x = 0; x <= w; x++)
+          s.lineTo(
+            x,
+            h / 2 - (WAVE[kind]((x / w) * f + t / 2000) * v * h) / 10,
+          );
+        s.stroke();
+        s.shadowBlur = 0;
+        c.clearRect(0, 0, W, H);
+        for (const [i, q] of T.entries()) {
+          const x = q.x * W + mx * q.z * 45,
+            y =
+              ((((q.y * H - scrollY * q.z * 0.3) % (H + 200)) + H + 200) %
+                (H + 200)) -
+              100;
+          const P = [
+            [x, y],
+            [x + q.a * q.z, y],
+            [x + q.a * q.z + 40, y + 40 * q.d],
+            [x + q.a * q.z + 40, y + (40 + q.a * 0.6) * q.d],
+          ];
+          c.strokeStyle = `rgba(255,255,255,${q.z * 0.14})`;
+          c.lineWidth = 1.5;
+          c.beginPath();
+          P.forEach((p) => c.lineTo(...p));
+          c.stroke();
+          for (const p of [P[0], P[3]]) {
+            c.beginPath();
+            c.arc(...p, 4, 0, 7);
+            c.stroke();
+          }
+          const u = ((t / 2500 + i * 0.13) % 1) * 3,
+            n = Math.min(2, u | 0),
+            k = u - n;
+          c.fillStyle = "#ffffffb0";
+          if (!still)
+            c.fillRect(
+              P[n][0] + (P[n + 1][0] - P[n][0]) * k - 2,
+              P[n][1] + (P[n + 1][1] - P[n][1]) * k - 2,
+              4,
+              4,
+            );
+        }
+        if (!still) requestAnimationFrame(frame);
+      }
+      addEventListener("resize", size);
+      size();
+      if (!still) {
+        requestAnimationFrame(frame);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 28}deg) rotateX(${-my * 28}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
